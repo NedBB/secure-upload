@@ -1,0 +1,46 @@
+[
+    {
+        "name": "normal image",
+        "filename": "photo.jpg",
+        "realContent": "jpg",
+        "expect": "ACCEPT"
+    },
+    {
+        "name": "double extension",
+        "filename": "shell.php.jpg",
+        "realContent": "php-script",
+        "expect": "MIME_MISMATCH"
+    },
+    {
+        "name": "blocked extension",
+        "filename": "shell.php",
+        "realContent": "php-script",
+        "expect": "TYPE_NOT_ALLOWED"
+    },
+    {
+        "name": "path traversal in name",
+        "filename": "../../etc/passwd.jpg",
+        "realContent": "jpg",
+        "expect": "ACCEPT",
+        "note": "Saved under a random name inside storageDir"
+    },
+    {
+        "name": "fake image",
+        "filename": "photo.jpg",
+        "realContent": "exe",
+        "expect": "MIME_MISMATCH"
+    },
+    {
+        "name": "too large",
+        "filename": "big.jpg",
+        "sizeMB": 10,
+        "realContent": "jpg",
+        "expect": "FILE_TOO_LARGE"
+    },
+    {
+        "name": "uppercase extension",
+        "filename": "PHOTO.JPG",
+        "realContent": "jpg",
+        "expect": "ACCEPT"
+    }
+]

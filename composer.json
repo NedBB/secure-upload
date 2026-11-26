@@ -1,0 +1,29 @@
+{
+    "name": "nedbb/secure-upload",
+    "description": "A small, secure-by-default file upload library",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "upload",
+        "file-upload",
+        "security",
+        "mime"
+    ],
+    "authors": [
+        {
+            "name": "nedbb"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-fileinfo": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "SecureUpload\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "@php tests/run.php"
+    }
+}
